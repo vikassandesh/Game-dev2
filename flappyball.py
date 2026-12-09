@@ -18,6 +18,7 @@ B = random.randint(0,255)
 COLOR = R,G,B
 GRAVITY = 2000.0  #pixels/sec
 
+
 class Ball():
     def __init__(self,initial_x,initial_y):
         self.x = initial_x
@@ -34,11 +35,12 @@ class Ball():
         
     
 #creating an object
-ball = Ball(400,730)
+ball = Ball(50,100)
 
 def draw():
     screen.clear()
     ball.draw()
+    
     
 def update(dt):
     uy = ball.vy
@@ -52,7 +54,7 @@ def update(dt):
             after hitting the bottom/ground ball loses 0.9 energy in the bounce
             unless u press the space button'''
         ball.x += ball.vx * dt
-        if ball.x > WIDTH - 50 or ball.x < 50:
+        if ball.x > WIDTH - ball.radius or ball.x < ball.radius:
             ball.x = -ball.vx
 
 
