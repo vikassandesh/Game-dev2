@@ -55,7 +55,7 @@ def update(dt):
             unless u press the space button'''
         ball.x += ball.vx * dt
         if ball.x > WIDTH - ball.radius or ball.x < ball.radius:
-            ball.x = -ball.vx
+            ball.vx = -ball.vx
 
 
 def on_key_down(key):
